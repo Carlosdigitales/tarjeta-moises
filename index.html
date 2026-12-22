@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Moisés Del Castillo Merino | Tarjeta Digital</title>
+  <meta name="description" content="General EP (r) Moisés Daniel Iván Del Castillo Merino — Asesor Parlamentario y Estratégico." />
+  <meta name="theme-color" content="#0a1628" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./moises-perfil.png?v=1" />
+  <link rel="apple-touch-icon" href="./moises-perfil.png?v=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #070f1d;
+      color: #f8fafc;
+      font-family: 'Manrope', sans-serif;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(30, 58, 138, 0.25) 0%, transparent 50%);
+    }
+    .font-title { font-family: 'Cinzel', serif; }
+    .gold-border { border-color: rgba(212, 175, 55, 0.45); }
+    .gold-text { color: #e5c158; }
+    .gold-bg { background: linear-gradient(135deg, #c9a227 0%, #f0d377 50%, #b88c1e 100%); }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+  <main class="w-full max-w-md bg-[#0b172a]/90 backdrop-blur-md border gold-border rounded-3xl p-6 shadow-2xl">
+    <!-- Encabezado -->
+    <div class="flex items-center justify-between mb-6">
+      <span class="text-[11px] font-semibold uppercase tracking-widest gold-text">
+        Congreso de la República
+      </span>
+      <span class="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 border gold-border gold-text">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        Institucional
+      </span>
+    </div>
+
+    <!-- Foto y Nombre -->
+    <div class="flex flex-col items-center text-center">
+      <div class="relative mb-4">
+        <img
+          src="./moises-perfil.png?v=1"
+          alt="Moisés Daniel Iván Del Castillo Merino"
+          onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';"
+          class="w-32 h-32 rounded-full object-cover object-top bg-slate-800 border-2 gold-border shadow-xl"
+        />
+        <div
+          id="avatar-fallback"
+          style="display:none;"
+          class="w-32 h-32 rounded-full bg-slate-800 border-2 gold-border items-center justify-center font-title text-3xl gold-text font-bold"
+        >
+          MDC
+        </div>
+      </div>
+
+      <h1 class="font-title text-xl font-bold text-white tracking-wide leading-snug">
+        Moisés Daniel Iván<br />Del Castillo Merino
+      </h1>
+      <p class="gold-text font-semibold text-sm mt-1.5">
+        General EP (r) • Asesor Parlamentario
+      </p>
+      <p class="text-slate-300 text-xs mt-2.5 max-w-xs leading-relaxed">
+        Asesor del despacho del diputado Alex Segura. Integrante del Grupo Especial Chavín de Huántar. Experiencia en seguridad nacional y liderazgo estratégico.
+      </p>
+    </div>
+
+    <!-- Botón Principal WhatsApp -->
+    <div class="mt-6">
+      <a
+        href="https://wa.me/51999022316?text=Hola%20General%20Mois%C3%A9s%2C%20le%20escribo%20desde%20su%20tarjeta%20digital."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full gold-bg text-[#070f1d] font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg hover:brightness-105 transition"
+      >
+        <span>Escribir por WhatsApp</span>
+      </a>
+    </div>
+
+    <!-- Botones Guardar Contacto y QR -->
+    <div class="grid grid-cols-2 gap-3 mt-3">
+      <button
+        onclick="descargarContacto()"
+        class="bg-[#112240] hover:bg-[#172d54] border gold-border text-white font-semibold py-3 px-3 rounded-xl text-sm transition"
+      >
+        Guardar Contacto
+      </button>
+      <button
+        onclick="abrirQR()"
+        class="bg-[#112240] hover:bg-[#172d54] border gold-border text-white font-semibold py-3 px-3 rounded-xl text-sm transition"
+      >
+        Mostrar QR
+      </button>
+    </div>
+
+    <!-- Sección Trayectoria y Enlaces -->
+    <div class="mt-7">
+      <h2 class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 mb-3">
+        Trayectoria & Contacto Directo
+      </h2>
+      <div class="space-y-3">
+        <a
+          href="https://www.linkedin.com/in/moises-del-castillo-merino-64ab71136/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block bg-[#0f1f3a] hover:bg-[#162b4f] border border-slate-700/70 rounded-xl p-3.5 transition"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-white">Perfil en LinkedIn</span>
+            <span class="gold-text text-xs">Abrir →</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Trayectoria profesional y formación institucional.</p>
+        </a>
+
+        <a
+          href="https://www.facebook.com/noticiaspiura30/photos/nombran-nuevo-comandante-general-del-ej%C3%A9rcito-en-piura-el-nuevo-comandante-gener/875903539207639/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block bg-[#0f1f3a] hover:bg-[#162b4f] border border-slate-700/70 rounded-xl p-3.5 transition"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-white">Trayectoria Pública</span>
+            <span class="gold-text text-xs">Ver nota →</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Nombramiento como Comandante General del Ejército en Piura.</p>
+        </a>
+
+        <a
+          href="tel:+51999022316"
+          class="block bg-[#0f1f3a] hover:bg-[#162b4f] border border-slate-700/70 rounded-xl p-3.5 transition"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-white">Llamada Directa</span>
+            <span class="gold-text text-xs">+51 999 022 316</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Comunicación telefónica directa.</p>
+        </a>
+      </div>
+    </div>
+
+    <p class="text-center text-[10px] text-slate-500 mt-6">
+      Tarjeta Digital Ejecutiva • Demo por Pico IA
+    </p>
+  </main>
+
+  <!-- Modal QR -->
+  <div id="modal-qr" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50" onclick="cerrarQR()">
+    <div class="bg-[#0b172a] border gold-border rounded-2xl p-6 text-center max-w-xs w-full" onclick="event.stopPropagation()">
+      <h3 class="font-title text-base gold-text font-bold mb-1">Compartir Tarjeta</h3>
+      <p class="text-xs text-slate-400 mb-4">Escanea el código QR para abrir la tarjeta</p>
+      <img id="qr-img" src="" alt="Código QR" class="mx-auto rounded-lg bg-white p-2 w-52 h-52" />
+      <button
+        onclick="cerrarQR()"
+        class="mt-5 w-full bg-[#112240] border gold-border text-white text-sm font-semibold py-2.5 rounded-xl"
+      >
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+
+    function descargarContacto() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Del Castillo Merino;Moisés Daniel Iván;;;',
+        'FN:Moisés Daniel Iván Del Castillo Merino',
+        'ORG:Congreso de la República del Perú',
+        'TITLE:General EP (r) - Asesor Parlamentario',
+        'TEL;TYPE=CELL:+51999022316',
+        'URL:https://www.linkedin.com/in/moises-del-castillo-merino-64ab71136/',
+        'NOTE:Asesor del despacho de Alex Segura. Miembro del Grupo Especial Chavín de Huántar.',
+        'END:VCARD'
+      ].join('\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Moises_Del_Castillo_Merino.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function abrirQR() {
+      const urlActual = window.location.href;
+      document.getElementById('qr-img').src =
+        'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(urlActual);
+      const modal = document.getElementById('modal-qr');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function cerrarQR() {
+      const modal = document.getElementById('modal-qr');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
