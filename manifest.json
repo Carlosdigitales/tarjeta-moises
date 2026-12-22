@@ -1,0 +1,15 @@
+{
+  "name": "Moisés Del Castillo Merino",
+  "short_name": "Gral. Moisés",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070f1d",
+  "theme_color": "#0a1628",
+  "icons": [
+    {
+      "src": "./moises-perfil.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
