@@ -346,6 +346,20 @@
     }
 
     // Código de acceso temporal para la demo: 2026
+    const CLAVE_CV = '2026';
+    const STORAGE_KEY_TITULAR = 'cv_titular_autorizado';
+
+    // Al cargar la tarjeta: detecta si el enlace trae ?titular=2026
+    (function verificarAccesoTitularPorURL() {
+      const params = new URLSearchParams(window.location.search);
+      const claveURL = params.get('titular');
+      if (claveURL && claveURL.trim() === CLAVE_CV) {
+        localStorage.setItem(STORAGE_KEY_TITULAR, 'true');
+        // Limpia la URL para que el QR y la barra de dirección no muestren la clave
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    })();
+
     async function sha256Hex(texto) {
       const data = new TextEncoder().encode(texto);
       const hashBuffer = await crypto.subtle.digest('SHA-256', data);
@@ -355,14 +369,24 @@
     }
 
     function abrirModalCV() {
+      const esTitular = localStorage.getItem(STORAGE_KEY_TITULAR) === 'true';
       document.getElementById('cv-error-msg').textContent = '';
       document.getElementById('cv-pin-input').value = '';
-      document.getElementById('cv-pin-screen').classList.remove('hidden');
-      document.getElementById('cv-content-screen').classList.add('hidden');
+
+      if (esTitular) {
+        // Abre directo sin pedir PIN en el iPhone del General
+        document.getElementById('cv-pin-screen').classList.add('hidden');
+        document.getElementById('cv-content-screen').classList.remove('hidden');
+      } else {
+        // Pide PIN a cualquier otro usuario
+        document.getElementById('cv-pin-screen').classList.remove('hidden');
+        document.getElementById('cv-content-screen').classList.add('hidden');
+        setTimeout(() => document.getElementById('cv-pin-input').focus(), 100);
+      }
+
       const modal = document.getElementById('modal-cv');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      setTimeout(() => document.getElementById('cv-pin-input').focus(), 100);
     }
 
     function cerrarModalCV() {
@@ -379,7 +403,7 @@
         return;
       }
       const hashIngresado = await sha256Hex(pin);
-      const hashAutorizado = await sha256Hex('2026');
+      const hashAutorizado = await sha256Hex(CLAVE_CV);
       if (hashIngresado === hashAutorizado) {
         document.getElementById('cv-pin-screen').classList.add('hidden');
         document.getElementById('cv-content-screen').classList.remove('hidden');
