@@ -99,14 +99,31 @@
       </button>
     </div>
 
-    <!-- Sección Trayectoria y Enlaces -->
+    <!-- Sección Trayectoria y Contacto Directo -->
     <div class="mt-7">
       <h2 class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 mb-3">
         Trayectoria & Contacto Directo
       </h2>
       <div class="space-y-3">
+
+        <!-- Botón Hoja de Vida Protegida con PIN -->
+        <button
+          type="button"
+          onclick="abrirModalCV()"
+          class="w-full text-left block bg-gradient-to-r from-[#16294a] to-[#0f1f3a] hover:from-[#1d345c] hover:to-[#162b4f] border gold-border rounded-xl p-3.5 transition"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-white">📄 Hoja de Vida Ejecutiva</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 border gold-border gold-text whitespace-nowrap">
+              🔒 Acceso con código
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Documento en reserva. Requiere código de autorización.</p>
+        </button>
+
+        <!-- LinkedIn oculto temporalmente hasta recibir el enlace oficial completo
         <a
-          href="https://www.linkedin.com/in/moises-del-castillo-merino-64ab71136/"
+          href="PEGAR_AQUI_LINKEDIN_OFICIAL"
           target="_blank"
           rel="noopener noreferrer"
           class="block bg-[#0f1f3a] hover:bg-[#162b4f] border border-slate-700/70 rounded-xl p-3.5 transition"
@@ -117,19 +134,7 @@
           </div>
           <p class="text-xs text-slate-400 mt-0.5">Trayectoria profesional y formación institucional.</p>
         </a>
-
-        <a
-          href="https://www.facebook.com/noticiaspiura30/photos/nombran-nuevo-comandante-general-del-ej%C3%A9rcito-en-piura-el-nuevo-comandante-gener/875903539207639/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="block bg-[#0f1f3a] hover:bg-[#162b4f] border border-slate-700/70 rounded-xl p-3.5 transition"
-        >
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-semibold text-white">Trayectoria Pública</span>
-            <span class="gold-text text-xs">Ver nota →</span>
-          </div>
-          <p class="text-xs text-slate-400 mt-0.5">Nombramiento como Comandante General del Ejército en Piura.</p>
-        </a>
+        -->
 
         <a
           href="tel:+51999022316"
@@ -164,52 +169,36 @@
     </div>
   </div>
 
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js');
-      });
-    }
+  <!-- Modal Hoja de Vida Protegida con Código / PIN -->
+  <div id="modal-cv" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 z-50" onclick="cerrarModalCV()">
+    <div class="bg-[#0b172a] border gold-border rounded-2xl p-5 max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl relative" onclick="event.stopPropagation()">
+      <button
+        type="button"
+        onclick="cerrarModalCV()"
+        aria-label="Cerrar"
+        class="sticky top-0 float-right bg-[#112240] border border-slate-600/60 text-white w-8 h-8 rounded-full text-sm flex items-center justify-center hover:bg-[#1a3158]"
+      >
+        ✕
+      </button>
 
-    function descargarContacto() {
-      const vcard = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'N:Del Castillo Merino;Moisés Daniel Iván;;;',
-        'FN:Moisés Daniel Iván Del Castillo Merino',
-        'ORG:Congreso de la República del Perú',
-        'TITLE:General EP (r) - Asesor Parlamentario',
-        'TEL;TYPE=CELL:+51999022316',
-        'URL:https://www.linkedin.com/in/moises-del-castillo-merino-64ab71136/',
-        'NOTE:Asesor del despacho de Alex Segura. Miembro del Grupo Especial Chavín de Huántar.',
-        'END:VCARD'
-      ].join('\n');
+      <!-- Paso 1: Pantalla de PIN -->
+      <div id="cv-pin-screen" class="text-center py-4 px-2">
+        <h3 class="font-title text-lg gold-text font-bold">Documento en Reserva</h3>
+        <p class="text-xs text-slate-300 mt-1.5">
+          Ingresa el código de autorización para visualizar la Hoja de Vida Ejecutiva.
+        </p>
 
-      const blob = new Blob([vcard], { type: 'text/vcard' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Moises_Del_Castillo_Merino.vcf';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
+        <input
+          id="cv-pin-input"
+          type="password"
+          inputmode="numeric"
+          maxlength="6"
+          placeholder="••••"
+          onkeydown="if(event.key==='Enter'){verificarPinCV();}"
+          class="w-44 mx-auto block mt-5 text-center tracking-[0.35em] text-xl font-bold py-3 px-4 rounded-xl bg-[#070f1d] border gold-border text-white outline-none focus:ring-2 focus:ring-amber-400/50"
+        />
 
-    function abrirQR() {
-      const urlActual = window.location.href;
-      document.getElementById('qr-img').src =
-        'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(urlActual);
-      const modal = document.getElementById('modal-qr');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function cerrarQR() {
-      const modal = document.getElementById('modal-qr');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-  </script>
-</body>
-</html>
+        <button
+          type="button"
+          onclick="verificarPinCV()"
+          class="mt-4 w-full max-w-xs gold-bg text-[#070f1d] font-bold py
